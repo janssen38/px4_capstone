@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version='1.9'>
+  <model name='x500_tof'> <!-- edited name from duplicated x500_lidar_down -->
+    <self_collide>false</self_collide>
+    <include merge='true'>
+      <uri>model://x500</uri>
+    </include>
+
+    <include merge='true'>
+      <uri>model://LW20</uri>
+      <pose relative_to="base_link">0 0 -0.079 0 1.57 0</pose>
+    </include>
+
+<!-- Sensors: model of VL53L0X ToF -->
+<!-- Down Sensor, distance sensor device id 0-->
+    <joint name="lidar_model_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lw20_link</child>
+      <pose relative_to="base_link">-0 0 0 0 0 0</pose>
+    </joint>
+
+    <joint name="lidar_sensor_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>lidar_sensor_link</child>
+    </joint>
+
+    <link name="lidar_sensor_link">
+      <pose relative_to="base_link">0 0 -0.05 0 1.57 0</pose>
+      <inertial>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>0.00001</ixx>
+          <iyy>0.00001</iyy>
+          <izz>0.00001</izz>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyz>0.0</iyz>
+        </inertia>
+      </inertial>
+      <sensor name='lidar' type='gpu_lidar'>
+        <pose>0 0 0 3.14 0 0</pose>
+        <update_rate>50</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <resolution>1</resolution>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>4.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </ray> 
+        <always_on>1</always_on>
+        <visualize>true</visualize>
+      </sensor>
+    </link>
+
+<!-- Front Sensor, distance sensor device id 2, instance 1 -->
+    <joint name="front_tof_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>front_tof_link</child>
+    </joint>
+
+    <link name="front_tof_link">
+        <pose relative_to="base_link">0.12 0 0 0 0 0</pose>
+        <inertial>
+          <mass>0.001</mass>
+          <inertia>
+            <ixx>0.00001</ixx>
+            <iyy>0.00001</iyy>
+            <izz>0.00001</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+
+        <sensor name="front_tof" type="gpu_lidar">
+          <update_rate>30</update_rate>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.05</min>
+              <max>4.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </ray>
+          <always_on>1</always_on>
+          <visualize>true</visualize>
+        </sensor>
+      </link>
+
+<!-- Left Sensor, distance_sensor device id 3 -->
+    <joint name="left_tof_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>left_tof_link</child>
+    </joint>
+
+    <link name="left_tof_link">
+        <pose relative_to="base_link">0 0.07 0.035 0 0 1.5708</pose>  <!-- rotated 90 degrees -->
+        <inertial>
+          <mass>0.001</mass>
+          <inertia>
+            <ixx>0.00001</ixx>
+            <iyy>0.00001</iyy>
+            <izz>0.00001</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+
+        <!-- add box for visual -->
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.006 0.02 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.22 0.66 1.0</ambient>    <!-- color under ambient light -->
+            <diffuse>0.1 0.022 0.066 1.0</diffuse>  <!-- color under direct white light -->
+            <specular>1.0 0.22 0.66 1.0</specular>    <!-- shine -->
+            <emissive>1.0 0.22 0.66 1.0</emissive>  <!-- appearance that light is emitted from object-->
+          </material>
+        </visual>
+
+        <sensor name="left_tof" type="gpu_lidar">
+          <update_rate>30</update_rate>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.05</min>
+              <max>4.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </ray>
+          <always_on>1</always_on>
+          <visualize>true</visualize>
+        </sensor>
+      </link>
+
+<!-- Right Sensor, distance_sensor device id 4 -->
+    <joint name="right_tof_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>right_tof_link</child>
+    </joint>
+
+    <link name="right_tof_link">
+        <pose relative_to="base_link">0 -0.07 0.035 0 0 -1.5708</pose>  <!-- rotated 90 degrees -->
+        <inertial>
+          <mass>0.001</mass>
+          <inertia>
+            <ixx>0.00001</ixx>
+            <iyy>0.00001</iyy>
+            <izz>0.00001</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+
+        <!-- add box for visual -->
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.006 0.02 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.22 0.66 1.0</ambient>    <!-- color under ambient light -->
+            <diffuse>0.1 0.022 0.066 1.0</diffuse>  <!-- color under direct white light -->
+            <specular>1.0 0.22 0.66 1.0</specular>    <!-- shine -->
+            <emissive>1.0 0.22 0.66 1.0</emissive>  <!-- appearance that light is emitted from object-->
+          </material>
+        </visual>
+
+        <sensor name="right_tof" type="gpu_lidar">
+          <update_rate>30</update_rate>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.05</min>
+              <max>4.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </ray>
+          <always_on>1</always_on>
+          <visualize>true</visualize>
+        </sensor>
+      </link>
+
+<!-- Up Sensor, distance_sensor device id 5 -->
+    <joint name="up_tof_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>up_tof_link</child>
+    </joint>
+
+    <link name="up_tof_link">
+        <pose relative_to="base_link">0 0 0.054 0 -1.5708 0</pose>  
+        <inertial>
+          <mass>0.001</mass>
+          <inertia>
+            <ixx>0.00001</ixx>
+            <iyy>0.00001</iyy>
+            <izz>0.00001</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+
+        <!-- add box for visual -->
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.006 0.02 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1.0 0.22 0.66 1.0</ambient>    <!-- color under ambient light -->
+            <diffuse>0.1 0.022 0.066 1.0</diffuse>  <!-- color under direct white light -->
+            <specular>1.0 0.22 0.66 1.0</specular>    <!-- shine -->
+            <emissive>1.0 0.22 0.66 1.0</emissive>  <!-- appearance that light is emitted from object-->
+          </material>
+        </visual>
+
+        <sensor name="up_tof" type="gpu_lidar">
+          <update_rate>30</update_rate>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.05</min>
+              <max>4.0</max>
+              <resolution>0.01</resolution>
+            </range>
+          </ray>
+          <always_on>1</always_on>
+          <visualize>true</visualize>
+        </sensor>
+      </link>
+
+
+  </model>
+</sdf>
